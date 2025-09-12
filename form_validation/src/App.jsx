@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 
 
 function App() {
-  const {register, handleSubmit, formState:{errors}} = useForm({resolver:zodResolver(formSchema)});
+  const {register, handleSubmit, formState:{errors, isValid, isDirty}} = useForm({resolver:zodResolver(formSchema), mode: "onChange"});
 
   const onSubmit = (data)=>{
     console.log(data);
@@ -43,7 +43,7 @@ function App() {
         <input {...register("uploadedFile")} type='file' className="w-full px-4 py-2 mb-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 placeholder-gray-400" placeholder='upload file'/>
         {errors.uploadedFile && <p>{errors.uploadedFile.message}</p>}
 
-        <button type='submit' className='bg-blue-400 rounded-2xl px-2 py-2'>Submit</button>
+        <button type='submit' disabled={!isDirty || !isValid} className='bg-blue-400 rounded-2xl px-2 py-2'>Submit</button>
 
       </form>
     </>
