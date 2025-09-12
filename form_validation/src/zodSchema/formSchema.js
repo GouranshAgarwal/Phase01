@@ -1,7 +1,7 @@
 import z from "zod"
 
 export const formSchema = z.object({
-    name:z.string().max(20).min(1).regex(/^[a-zA-Z]+$/),
+    name:z.string().max(20).min(1).regex(/^[a-zA-Z]+$/, {error:"Invalid Name"}),
     email:z.email({ pattern:z.regexes.email }),
     contact: z.string().regex(/^[0-9]{10}$/, "Invalid contact number"),
     profilePhoto: z
